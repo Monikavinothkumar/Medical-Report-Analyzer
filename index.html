@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Report Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="app-header">
+    <div class="logo-container">
+        <!-- Medical logo (using Font Awesome icon) -->
+        <i class="fas fa-file-medical logo-icon"></i>
+        <h1 class="app-title">Medical Report Analyzer</h1>
+    </div>
+</div>
+       
+        <!-- Login Page -->
+        <div class="form-page active" id="loginPage">
+            <div class="form-header">
+                <h1>Login To Your Account</h1>
+                <p>Sign in to access your health dashboard</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password">👁️</button>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn">Sign In</button>
+                <p class="form-footer">Don't have an account? <a href="#" class="page-link" data-page="signupPage">Create one</a></p>
+            </form>
+        </div>
+
+        <!-- Signup Page -->
+        <div class="form-page" id="signupPage">
+            <div class="form-header">
+                <h1>Create Account</h1>
+                <p>Get started with medical report analysis</p>
+            </div>
+            <form id="signupForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" placeholder="Doe" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" placeholder="175" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" placeholder="70" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="ethnicity">Ethnicity</label>
+                    <input type="text" id="ethnicity" placeholder="e.g. Chennai" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bloodType">Blood Type</label>
+                        <select id="bloodType" required>
+                            <option value="" disabled selected>Select</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sexAtBirth">Sex Assigned at Birth</label>
+                        <select id="sexAtBirth" required>
+                            <option value="" disabled selected>Select</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn" id="continueToUpload">Continue to Upload</button>
+                <p class="form-footer">Already have an account? <a href="#" class="page-link" data-page="loginPage">Sign In</a></p>
+            </form>
+        </div>
+
+        <!-- Upload Page -->
+        <div class="form-page" id="uploadPage">
+            <div class="form-header">
+                <h1>Medical Report Analyzer</h1>
+                <p>Upload your reports for analysis</p>
+            </div>
+            <form id="uploadForm">
+                <div class="upload-area">
+                    <div class="upload-box" id="dropZone">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzYxZWUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS11cGxvYWQiPjxwYXRoIGQ9IkQyMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCIvPjxsaW5lIHgxPSIxMiIgeDI9IjEyIiB5MT0iMyIgeTI9IjE1Ii8+PC9zdmc+" alt="Upload" class="upload-icon">
+                        <p>Drag & drop medical reports here</p>
+                        <p class="small">or click to browse files (PDF, JPG, PNG)</p>
+                        <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                    </div>
+                    <div class="file-preview" id="filePreview"></div>
+                </div>
+                <button type="submit" class="btn">Analyze Reports</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
